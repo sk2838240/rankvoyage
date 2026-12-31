@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Broken-image guard
+        run: |
+          missing=0
+          # Skip the CMS migration constants (legacy paths repaired on load)
+          # and unit-test fixtures — they intentionally name non-shipped paths.
+          refs=$(grep -rhoE "/images/[A-Za-z0-9._-]+\.(png|jpe?g|svg|webp)" src/ \
+            --exclude='CMSContext.tsx' --exclude='*.test.ts' \
+            | grep -vE "(your-|hero-image\.png)" \
+            | sort -u)
+          for ref in $refs; do
+            if [ ! -f "public${ref}" ]; then
+              echo "::error::Missing image file: public${ref} (referenced in src/)"
+              missing=1
+            fi
+          done
+          html_refs=$(grep -oE "/[A-Za-z0-9._-]+\.(png|jpe?g|svg|webp)" index.html | sort -u || true)
+          for ref in $html_refs; do
+            if [ ! -f "public${ref}" ]; then
+              echo "::error::Missing asset: public${ref} (referenced in index.html)"
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 0 ]; then
+            echo "All referenced images exist."
+          fi
+          exit $missing
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build

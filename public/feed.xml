@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Rank Voyage — Search Briefings</title>
+    <link>https://www.rankvoyage.com/blogs</link>
+    <description>Rank Voyage is a calm, senior-led digital marketing agency delivering technical SEO, E-E-A-T content, precision paid media, and conversion-focused design.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 30 Dec 2026 11:48:00 GMT</lastBuildDate>
+    <ttl>1440</ttl>
+    <item>
+      <title>Google’s Preannounced January 2027 Core Update: Freshness &amp; Complex Queries Explained</title>
+      <link>https://www.rankvoyage.com/blogs/january-2027-google-core-update-freshness-complex-queries</link>
+      <guid isPermaLink="true">https://www.rankvoyage.com/blogs/january-2027-google-core-update-freshness-complex-queries</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>On December 16, 2026, Google logged a rare preannouncement on the Search Status Dashboard for the January 2027 Core Update. Here is what its focus on freshness and longer, complex questions means for your site.</description>
+      <category>Google Core Updates</category>
+    </item>
+    <item>
+      <title>Back-to-Back November &amp; December 2026 Core Updates: Personalization &amp; Recovery</title>
+      <link>https://www.rankvoyage.com/blogs/november-december-2026-google-core-updates-personalization</link>
+      <guid isPermaLink="true">https://www.rankvoyage.com/blogs/november-december-2026-google-core-updates-personalization</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Between November 10 and December 18, 2026, Google executed two consecutive global core updates. Discover how personalization and intent depth shaped Q4 winners.</description>
+      <category>Algorithm Analysis</category>
+    </item>
+    <item>
+      <title>Five Google Spam Updates in 2026: Lessons from the 28-Hour December Enforcement</title>
+      <link>https://www.rankvoyage.com/blogs/google-spam-updates-2026-scaled-content-enforcement</link>
+      <guid isPermaLink="true">https://www.rankvoyage.com/blogs/google-spam-updates-2026-scaled-content-enforcement</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Google rolled out five separate global Spam Updates in 2026—including a rapid 28-hour enforcement on December 8–9 right inside a Core Update. Learn how to keep your site 100% insulated.</description>
+      <category>Spam &amp; Policy Insights</category>
+    </item>
+    <item>
+      <title>Google Discover Core Update &amp; Multi-Surface SEO: Winning Beyond Ten Blue Links</title>
+      <link>https://www.rankvoyage.com/blogs/google-discover-core-update-multi-surface-seo</link>
+      <guid isPermaLink="true">https://www.rankvoyage.com/blogs/google-discover-core-update-multi-surface-seo</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Google’s dedicated February 2026 Discover Core Update marked a turning point for feed-driven organic traffic. Learn how 1200px+ visuals, max-image-preview, and genuine curiosity headlines unlock Discover scale.</description>
+      <category>Discover &amp; Multi-Surface</category>
+    </item>
+    <item>
+      <title>E-E-A-T &amp; Structured Data SEO Blueprint for 2027: Turning Volatility into Leads</title>
+      <link>https://www.rankvoyage.com/blogs/eeat-structured-data-seo-blueprint-2027</link>
+      <guid isPermaLink="true">https://www.rankvoyage.com/blogs/eeat-structured-data-seo-blueprint-2027</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 GMT</pubDate>
+      <description>After 4 Core Updates, 5 Spam Updates, and 1 Discover Update in 2026, one pattern is unmistakable: explicit E-E-A-T authorship paired with enriched JSON-LD schema is the ultimate competitive moat.</description>
+      <category>Industry Insights &amp; E-E-A-T</category>
+    </item>
+  </channel>
+</rss>
