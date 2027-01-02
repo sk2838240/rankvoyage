@@ -227,65 +227,66 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
 
     return (
       <form onSubmit={handleSaveBlog} className="space-y-6">
-<div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-white/95 backdrop-blur-xl border border-blue-200 px-5 py-3.5 shadow-lg">
-  <div className="flex items-center gap-3 min-w-0">
-    <button
-      type="button"
-      onClick={() => setEditingBlog(null)}
-      className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-3.5 py-2 text-xs font-bold cursor-pointer shrink-0"
-    >
-      <ArrowLeft className="w-3.5 h-3.5" />
-      <span>All Blogs</span>
-    </button>
-    <div className="min-w-0">
-      <div className="text-sm font-extrabold text-[#0B2240] truncate">
-        {editingBlog.title}
-      </div>
-      <div className="text-xs text-slate-500 font-mono truncate">
-        /blogs/{editingBlog.slug} · {countBlogWords(editingBlog)} words
-      </div>
-    </div>
-  </div>
+        {/* Sticky Top Bar */}
+        <div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-white/95 backdrop-blur-xl border border-blue-200 px-5 py-3.5 shadow-lg">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => setEditingBlog(null)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-3.5 py-2 text-xs font-bold cursor-pointer shrink-0"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>All Blogs</span>
+            </button>
+            <div className="min-w-0">
+              <div className="text-sm font-extrabold text-[#0B2240] truncate">
+                {editingBlog.title}
+              </div>
+              <div className="text-xs text-slate-500 font-mono truncate">
+                /blogs/{editingBlog.slug} · {countBlogWords(editingBlog)} words
+              </div>
+            </div>
+          </div>
 
-  <div className="flex items-center gap-2.5">
-    <span
-      className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
-        liveAudit.score >= 88
-          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-          : liveAudit.score >= 70
-            ? 'bg-amber-50 text-amber-700 border border-amber-200'
-            : 'bg-rose-50 text-rose-700 border border-rose-200'
-        }`}
-      >
-        SEO Score: {liveAudit.score}/100 ({liveAudit.passedCount}/16)
-      </span>
-      <Link
-        to={`/blogs/${editingBlog.slug}`}
-        target="_blank"
-        className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white hover:bg-blue-50 px-4 py-2 text-xs font-bold text-[#0B2240]"
-      >
-        <span>View Post</span>
-        <ExternalLink className="w-3.5 h-3.5 text-[#1D63ED]" />
-      </button>
-      <button
-        type="submit"
-        className="rv-pill-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white px-5 py-2.5 text-xs font-extrabold shadow-md cursor-pointer"
-      >
-        <Save className="w-3.5 h-3.5" />
-        <span>Save Blog</span>
-      </button>
-    </div>
-  </div>
+          <div className="flex items-center gap-2.5">
+            <span
+              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
+                liveAudit.score >= 88
+                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                  : liveAudit.score >= 70
+                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                  : 'bg-rose-50 text-rose-700 border border-rose-200'
+              }`}
+            >
+              SEO Score: {liveAudit.score}/100 ({liveAudit.passedCount}/16)
+            </span>
+            <Link
+              to={`/blogs/${editingBlog.slug}`}
+              target="_blank"
+              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white hover:bg-blue-50 px-4 py-2 text-xs font-bold text-[#0B2240]"
+            >
+              <span>View Post</span>
+              <ExternalLink className="w-3.5 h-3.5 text-[#1D63ED]" />
+            </Link>
+            <button
+              type="submit"
+              className="rv-pill-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white px-5 py-2.5 text-xs font-extrabold shadow-md cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" />
+              <span>Save Blog</span>
+            </button>
+          </div>
+        </div>
 
-  {/* Two-Column Split: Left = Full Content, E-E-A-T & SEO Fields; Right = Sticky 16-Check SEO Audit */}
-  <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-    {/* LEFT 7 COLUMNS: Blog Editor, Takeaways, FAQs, E-E-A-T Author Box, Comprehensive SEO */}
-    <div className="xl:col-span-7 space-y-6">
-      {/* 1. Core Article Content */}
-      <div className="rounded-[28px] bg-white border border-blue-100 p-6 sm:p-8 shadow-xs space-y-5">
-        <h3 className="text-lg font-extrabold text-[#0B2240] pb-3 border-b border-blue-100">
-          Blog Headline, Slug & Editorial Body
-        </h3>
+        {/* Two-Column Split: Left = Full Content, E-E-A-T & SEO Fields; Right = Sticky 16-Check SEO Audit */}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+          {/* LEFT 7 COLUMNS: Blog Editor, Takeaways, FAQs, E-E-A-T Author Box, Comprehensive SEO */}
+          <div className="xl:col-span-7 space-y-6">
+            {/* 1. Core Article Content */}
+            <div className="rounded-[28px] bg-white border border-blue-100 p-6 sm:p-8 shadow-xs space-y-5">
+              <h3 className="text-lg font-extrabold text-[#0B2240] pb-3 border-b border-blue-100">
+                Blog Headline, Slug & Editorial Body
+              </h3>
 
               <div>
                 <label className="block text-xs font-bold text-[#0B2240] mb-1.5">
@@ -314,7 +315,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                     required
                     value={editingBlog.slug}
                     onChange={(e) => setEditingBlog({ ...editingBlog, slug: e.target.value })}
-                    className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-xs font-mono text-[#0B2240]"
+                    className="w-full min-w-0 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-xs font-mono text-[#0B2240]"
                   />
                 </div>
                 <div>
@@ -322,7 +323,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                   <select
                     value={editingBlog.category}
                     onChange={(e) => setEditingBlog({ ...editingBlog, category: e.target.value })}
-                    className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
+                    className="w-full min-w-0 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
                   >
                     {cms.categories.map((c) => (
                       <option key={c.id} value={c.name}>
@@ -346,53 +347,53 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                     onChange={(e) =>
                       setEditingBlog({ ...editingBlog, status: e.target.value as 'published' | 'draft' })
                     }
-                    className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
+                    className="w-full min-w-0 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
                   >
                     <option value="published">Published (live)</option>
                     <option value="draft">Draft (hidden)</option>
                   </select>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-[#0B2240] mb-1.5">
                     Scheduled date <span className="font-normal text-slate-400">(future = hidden)</span>
                   </label>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 min-w-0">
                     <input
                       type="date"
                       value={editingBlog.scheduledDate || ''}
                       onChange={(e) =>
                         setEditingBlog({ ...editingBlog, scheduledDate: e.target.value || undefined })
                       }
-                      className="flex-1 rounded-2xl bg-blue-50/40 border border-blue-100 px-3 py-2.5 text-sm text-[#0B2240]"
+                      className="flex-1 min-w-0 w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-3 py-2.5 text-sm text-[#0B2240]"
                     />
                     {editingBlog.scheduledDate && (
                       <button
                         type="button"
                         onClick={() => setEditingBlog({ ...editingBlog, scheduledDate: undefined })}
-                        className="rounded-2xl bg-slate-100 text-slate-500 px-3 text-xs font-bold cursor-pointer"
+                        className="shrink-0 rounded-2xl bg-slate-100 text-slate-500 px-3 text-xs font-bold cursor-pointer"
                       >
                         Clear
                       </button>
                     )}
                   </div>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-[#0B2240] mb-1.5">Published at</label>
                   <input
                     type="text"
                     value={editingBlog.publishedAt}
                     onChange={(e) => setEditingBlog({ ...editingBlog, publishedAt: e.target.value })}
-                    className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm font-mono text-[#0B2240]"
+                    className="w-full min-w-0 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm font-mono text-[#0B2240]"
                   />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <label className="block text-xs font-bold text-[#0B2240] mb-1.5">Last updated</label>
-                  <div className="flex gap-2">
+                  <div className="flex gap-2 min-w-0">
                     <input
                       type="text"
                       value={editingBlog.updatedAt}
                       onChange={(e) => setEditingBlog({ ...editingBlog, updatedAt: e.target.value })}
-                      className="flex-1 rounded-2xl bg-blue-50/40 border border-blue-100 px-3 py-2.5 text-sm font-mono text-[#0B2240]"
+                      className="flex-1 min-w-0 w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-3 py-2.5 text-sm font-mono text-[#0B2240]"
                     />
                     <button
                       type="button"
@@ -402,13 +403,13 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                           updatedAt: new Date().toISOString().slice(0, 10),
                         })
                       }
-                      className="rounded-2xl bg-blue-50 text-[#1D63ED] px-3 text-xs font-bold cursor-pointer"
+                      className="shrink-0 rounded-2xl bg-blue-50 text-[#1D63ED] px-3 text-xs font-bold cursor-pointer"
                     >
                       Today
                     </button>
                   </div>
                 </div>
-                <div className="sm:col-span-2 lg:col-span-4 flex items-center justify-between gap-3 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-3">
+                <div className="col-span-full flex items-center justify-between gap-3 rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-3">
                   <div>
                     <div className="text-sm font-bold text-[#0B2240]">Featured on blogs page</div>
                     <div className="text-[11px] text-slate-500">
@@ -831,7 +832,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                       setEditingBlog({ ...editingBlog, author: { ...author } });
                       onNotify(`Author profile "${author.name}" applied to this post.`);
                     }}
-                    className="rounded-xl bg-white border border-blue-100 px-3 py-2 text-sm"
+                    className="w-full max-w-full min-w-0 rounded-xl bg-white border border-blue-100 px-3 py-2 text-sm"
                     aria-label="Apply managed author profile"
                   >
                     <option value="">Select author…</option>
@@ -1271,41 +1272,59 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
         renderItem={(b) => {
           const audit = evaluateBlogSEO(b);
           return (
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-              <div className="flex flex-col lg:flex-row items-start gap-4">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div className="flex items-start gap-3.5 min-w-0">
                 <img
                   src={b.featuredImage}
                   alt={b.featuredImageAlt}
-                  className="lg:h-24 lg:w-32 rounded-2xl object-cover border border-blue-100 shrink-0"
+                  className="hidden sm:block h-16 w-24 rounded-2xl object-cover border border-blue-100 shrink-0"
                 />
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-extrabold text-[20px] text-[#0B2240] truncate">{b.title}</h3>
-                  <div className="text-xs text-slate-500">
+                <div className="space-y-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-blue-50 text-[#1D63ED] px-2.5 py-0.5 text-[11px] font-bold">
+                      {b.category}
+                    </span>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                        audit.score >= 88
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : audit.score >= 70
+                          ? 'bg-amber-50 text-amber-700 border border-amber-200'
+                          : 'bg-rose-50 text-rose-700 border border-rose-200'
+                      }`}
+                    >
+                      SEO Score: {audit.score}/100 ({audit.passedCount}/16 Checks)
+                    </span>
+                    {audit.fixTheseFirst.length > 0 && (
+                      <span className="text-[11px] font-semibold text-amber-700">
+                        · {audit.fixTheseFirst.length} "Fix First" item(s)
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="font-extrabold text-[#0B2240] text-base truncate">{b.title}</h3>
+                  <div className="text-xs text-slate-500 truncate">
                     By <strong>{b.author.name}</strong> · Keyphrase:{' '}
                     <code className="bg-blue-50/80 px-1.5 py-0.5 rounded text-[#1D63ED]">
                       {b.seo.focusKeyphrase}
                     </code>
                   </div>
-                  <div className="text-xs text-slate-500">
-                    SEO Score: {audit.score}/100 ({audit.passedCount}/16 Checks)
-                    {audit.fixTheseFirst.length > 0 && (
-                      · {audit.fixTheseFirst.length} "Fix First" item(s)
-                    )}
-                  </div>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <Link
                   to={`/blogs/${b.slug}`}
                   target="_blank"
-                  className="inline-flex items-center gap-1 rounded-full border border-blue-100 bg-blue-50/50 hover:bg-blue-100 px-3 py-2 text-xs font-semibold text-slate-700">
+                  className="inline-flex items-center gap-1 rounded-full border border-blue-100 bg-blue-50/50 hover:bg-blue-100 px-3 py-2 text-xs font-semibold text-slate-700"
+                >
                   <span>Read</span>
                   <ExternalLink className="w-3 h-3" />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setEditingBlog(b)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D63ED] hover:bg-blue-700 text-white px-4 py-2 text-xs font-bold transition cursor-pointer">
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1D63ED] hover:bg-blue-700 text-white px-4 py-2 text-xs font-bold transition cursor-pointer"
+                >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit &amp; SEO Audit</span>
                 </button>
@@ -1318,7 +1337,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                 />
               </div>
             </div>
-          </div>
+          );
         }}
       />
     </div>
