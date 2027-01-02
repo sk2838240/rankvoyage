@@ -97,11 +97,6 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
   const activeTab: AdminTab = initialTab;
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-  const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
-    pages: true,
-    blogs: true,
-    'nav-footer': false,
-  });
   const [newMenuOpen, setNewMenuOpen] = useState(false);
   const [quickQuery, setQuickQuery] = useState('');
   const [toast, setToast] = useState<string | null>(null);
@@ -116,15 +111,6 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
     } else {
       setSearchParams(params);
     }
-  };
-
-  const toggleSubmenu = (key: string) => {
-    if (collapsed) {
-      setCollapsed(false);
-      setExpandedGroups((prev) => ({ ...prev, [key]: true }));
-      return;
-    }
-    setExpandedGroups((prev) => ({ ...prev, [key]: !prev[key] }));
   };
 
   const notify = (msg: string) => {
@@ -509,193 +495,65 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
                 </div>
               )}
 
-              {/* PAGES MENU + SUBMENU */}
-              <div>
-                <div
-                  className={`flex items-center rounded-2xl transition-all ${
-                    activeTab === 'pages'
-                      ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
-                      : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => navigateAdmin({ tab: 'pages' })}
-                    title="Pages & Page SEO"
-                    className={`flex-1 flex items-center ${
-                      collapsed ? 'justify-center px-2' : 'justify-between pl-3.5 pr-2'
-                    } py-2.5 text-xs sm:text-[13px] font-bold cursor-pointer`}
+              {/* PAGES (submenus removed — the Pages screen lists items itself) */}
+              <button
+                type="button"
+                onClick={() => navigateAdmin({ tab: 'pages' })}
+                title="Pages & Page SEO"
+                className={`w-full flex items-center ${
+                  collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
+                } py-2.5 rounded-2xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+                  activeTab === 'pages'
+                    ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
+                    : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <FileText className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span>Pages</span>}
+                </span>
+                {!collapsed && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                      activeTab === 'pages'
+                        ? 'bg-white/25 text-white'
+                        : 'bg-blue-50 text-[#1D63ED]'
+                    }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <FileText className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span>Pages</span>}
-                    </span>
-                    {!collapsed && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
-                          activeTab === 'pages'
-                            ? 'bg-white/25 text-white'
-                            : 'bg-blue-50 text-[#1D63ED]'
-                        }`}
-                      >
-                        {cms.pages.length}
-                      </span>
-                    )}
-                  </button>
-                  {!collapsed && (
-                    <button
-                      type="button"
-                      onClick={() => toggleSubmenu('pages')}
-                      aria-label="Toggle Pages Submenu"
-                      className="p-2 mr-1 rounded-xl opacity-80 hover:opacity-100 cursor-pointer"
-                    >
-                      {expandedGroups.pages ? (
-                        <ChevronDown className="w-3.5 h-3.5" />
-                      ) : (
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  )}
-                </div>
-
-                {!collapsed && expandedGroups.pages && (
-                  <div className="mt-1.5 ml-4 pl-3 border-l-2 border-blue-100 space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => navigateAdmin({ tab: 'pages' })}
-                      className={`w-full text-left rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                        activeTab === 'pages' && !initialEditId
-                          ? 'bg-blue-50 text-[#1D63ED] font-bold'
-                          : 'text-slate-600 hover:text-[#1D63ED] hover:bg-blue-50/50'
-                      }`}
-                    >
-                      All Pages ({cms.pages.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigateAdmin({ tab: 'pages', create: String(Date.now()) })
-                      }
-                      className="w-full text-left rounded-xl px-3 py-1.5 text-xs font-bold text-[#1D63ED] hover:bg-blue-50/70 transition cursor-pointer"
-                    >
-                      + Add New Page
-                    </button>
-                    {cms.pages.map((p) => (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => navigateAdmin({ tab: 'pages', edit: p.id })}
-                        className={`w-full flex items-center justify-between rounded-xl px-3 py-1.5 text-xs transition cursor-pointer ${
-                          activeTab === 'pages' && initialEditId === p.id
-                            ? 'bg-blue-100/80 text-[#1D63ED] font-bold'
-                            : 'text-slate-500 hover:text-[#0B2240] hover:bg-blue-50/40'
-                        }`}
-                      >
-                        <span className="truncate">{p.internalName}</span>
-                        <span className="text-[10px] font-mono opacity-75">{p.slug}</span>
-                      </button>
-                    ))}
-                  </div>
+                    {cms.pages.length}
+                  </span>
                 )}
-              </div>
+              </button>
 
-              {/* BLOGS MENU + SUBMENU */}
-              <div>
-                <div
-                  className={`flex items-center rounded-2xl transition-all ${
-                    activeTab === 'blogs'
-                      ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
-                      : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => navigateAdmin({ tab: 'blogs' })}
-                    title="Blogs & 16-Check SEO Audit"
-                    className={`flex-1 flex items-center ${
-                      collapsed ? 'justify-center px-2' : 'justify-between pl-3.5 pr-2'
-                    } py-2.5 text-xs sm:text-[13px] font-bold cursor-pointer`}
+              {/* BLOGS (submenus removed — the Blogs screen lists posts itself) */}
+              <button
+                type="button"
+                onClick={() => navigateAdmin({ tab: 'blogs' })}
+                title="Blogs & 16-Check SEO Audit"
+                className={`w-full flex items-center ${
+                  collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
+                } py-2.5 rounded-2xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+                  activeTab === 'blogs'
+                    ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
+                    : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <BookOpen className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span>Blogs &amp; SEO</span>}
+                </span>
+                {!collapsed && (
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
+                      activeTab === 'blogs'
+                        ? 'bg-white/25 text-white'
+                        : 'bg-emerald-50 text-emerald-700'
+                    }`}
                   >
-                    <span className="flex items-center gap-3">
-                      <BookOpen className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span>Blogs &amp; SEO</span>}
-                    </span>
-                    {!collapsed && (
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-mono ${
-                          activeTab === 'blogs'
-                            ? 'bg-white/25 text-white'
-                            : 'bg-emerald-50 text-emerald-700'
-                        }`}
-                      >
-                        {cms.blogs.length} · {avgBlogScore}%
-                      </span>
-                    )}
-                  </button>
-                  {!collapsed && (
-                    <button
-                      type="button"
-                      onClick={() => toggleSubmenu('blogs')}
-                      aria-label="Toggle Blogs Submenu"
-                      className="p-2 mr-1 rounded-xl opacity-80 hover:opacity-100 cursor-pointer"
-                    >
-                      {expandedGroups.blogs ? (
-                        <ChevronDown className="w-3.5 h-3.5" />
-                      ) : (
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  )}
-                </div>
-
-                {!collapsed && expandedGroups.blogs && (
-                  <div className="mt-1.5 ml-4 pl-3 border-l-2 border-blue-100 space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => navigateAdmin({ tab: 'blogs' })}
-                      className={`w-full text-left rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
-                        activeTab === 'blogs' && !initialEditId
-                          ? 'bg-blue-50 text-[#1D63ED] font-bold'
-                          : 'text-slate-600 hover:text-[#1D63ED] hover:bg-blue-50/50'
-                      }`}
-                    >
-                      All Blog Posts ({cms.blogs.length})
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        navigateAdmin({ tab: 'blogs', create: String(Date.now()) })
-                      }
-                      className="w-full text-left rounded-xl px-3 py-1.5 text-xs font-bold text-[#1D63ED] hover:bg-blue-50/70 transition cursor-pointer"
-                    >
-                      + Add New Blog Post
-                    </button>
-                    {blogAudits.map(({ blog, audit }) => (
-                      <button
-                        key={blog.id}
-                        type="button"
-                        onClick={() => navigateAdmin({ tab: 'blogs', edit: blog.id })}
-                        className={`w-full flex items-center justify-between gap-2 rounded-xl px-3 py-1.5 text-xs transition cursor-pointer ${
-                          activeTab === 'blogs' && initialEditId === blog.id
-                            ? 'bg-blue-100/80 text-[#1D63ED] font-bold'
-                            : 'text-slate-500 hover:text-[#0B2240] hover:bg-blue-50/40'
-                        }`}
-                      >
-                        <span className="truncate">{blog.title}</span>
-                        <span
-                          className={`shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-mono font-bold ${
-                            audit.score >= 88
-                              ? 'bg-emerald-50 text-emerald-700'
-                              : 'bg-amber-50 text-amber-700'
-                          }`}
-                        >
-                          {audit.score}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
+                    {cms.blogs.length} · {avgBlogScore}%
+                  </span>
                 )}
-              </div>
+              </button>
 
               {/* SERVICES & PROOF */}
               <button
@@ -850,82 +708,24 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
                 )}
               </button>
 
-              {/* NAV & FOOTER + SUBMENU */}
-              <div>
-                <div
-                  className={`flex items-center rounded-2xl transition-all ${
-                    activeTab === 'nav-footer'
-                      ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
-                      : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
-                  }`}
-                >
-                  <button
-                    type="button"
-                    onClick={() => navigateAdmin({ tab: 'nav-footer', sub: 'navbar' })}
-                    title="Nav & Footer"
-                    className={`flex-1 flex items-center ${
-                      collapsed ? 'justify-center px-2' : 'justify-between pl-3.5 pr-2'
-                    } py-2.5 text-xs sm:text-[13px] font-bold cursor-pointer`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <Compass className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span>Nav &amp; Footer</span>}
-                    </span>
-                  </button>
-                  {!collapsed && (
-                    <button
-                      type="button"
-                      onClick={() => toggleSubmenu('nav-footer')}
-                      aria-label="Toggle Nav & Footer Submenu"
-                      className="p-2 mr-1 rounded-xl opacity-80 hover:opacity-100 cursor-pointer"
-                    >
-                      {expandedGroups['nav-footer'] ? (
-                        <ChevronDown className="w-3.5 h-3.5" />
-                      ) : (
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  )}
-                </div>
-
-                {!collapsed && (expandedGroups['nav-footer'] || activeTab === 'nav-footer') && (
-                  <div className="mt-1.5 ml-4 pl-3 border-l-2 border-blue-100 space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => navigateAdmin({ tab: 'nav-footer', sub: 'navbar' })}
-                      className={`w-full text-left rounded-xl px-3 py-1.5 text-xs transition cursor-pointer ${
-                        activeTab === 'nav-footer' && (!initialSub || initialSub === 'navbar')
-                          ? 'bg-blue-50 text-[#1D63ED] font-bold'
-                          : 'text-slate-600 hover:text-[#1D63ED] hover:bg-blue-50/50'
-                      }`}
-                    >
-                      Navbar &amp; Brand Subtext
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateAdmin({ tab: 'nav-footer', sub: 'footer' })}
-                      className={`w-full text-left rounded-xl px-3 py-1.5 text-xs transition cursor-pointer ${
-                        activeTab === 'nav-footer' && initialSub === 'footer'
-                          ? 'bg-blue-50 text-[#1D63ED] font-bold'
-                          : 'text-slate-600 hover:text-[#1D63ED] hover:bg-blue-50/50'
-                      }`}
-                    >
-                      Footer &amp; Independent Nav
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateAdmin({ tab: 'nav-footer', sub: 'contact' })}
-                      className={`w-full text-left rounded-xl px-3 py-1.5 text-xs transition cursor-pointer ${
-                        activeTab === 'nav-footer' && initialSub === 'contact'
-                          ? 'bg-blue-50 text-[#1D63ED] font-bold'
-                          : 'text-slate-600 hover:text-[#1D63ED] hover:bg-blue-50/50'
-                      }`}
-                    >
-                      Contact, FormSubmit &amp; Popup
-                    </button>
-                  </div>
-                )}
-              </div>
+              {/* NAV & FOOTER (submenus removed — the panel has its own sub-tabs) */}
+              <button
+                type="button"
+                onClick={() => navigateAdmin({ tab: 'nav-footer' })}
+                title="Nav & Footer"
+                className={`w-full flex items-center ${
+                  collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
+                } py-2.5 rounded-2xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${
+                  activeTab === 'nav-footer'
+                    ? 'bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white shadow-[0_10px_24px_-6px_rgba(29,99,237,0.45)]'
+                    : 'text-[#0B2240] hover:bg-blue-50/80 hover:text-[#1D63ED]'
+                }`}
+              >
+                <span className="flex items-center gap-3">
+                  <Compass className="w-4 h-4 shrink-0" />
+                  {!collapsed && <span>Nav &amp; Footer</span>}
+                </span>
+              </button>
 
               {/* FORMSUBMIT LEADS */}
               <button
