@@ -227,66 +227,65 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
 
     return (
       <form onSubmit={handleSaveBlog} className="space-y-6">
-        {/* Sticky Top Bar */}
-        <div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-white/95 backdrop-blur-xl border border-blue-200 px-5 py-3.5 shadow-lg">
-          <div className="flex items-center gap-3 min-w-0">
-            <button
-              type="button"
-              onClick={() => setEditingBlog(null)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-3.5 py-2 text-xs font-bold cursor-pointer shrink-0"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Blogs</span>
-            </button>
-            <div className="min-w-0">
-              <div className="text-sm font-extrabold text-[#0B2240] truncate">
-                {editingBlog.title}
-              </div>
-              <div className="text-xs text-slate-500 font-mono truncate">
-                /blogs/{editingBlog.slug} · {countBlogWords(editingBlog)} words
-              </div>
-            </div>
-          </div>
+<div className="sticky top-20 z-20 flex flex-wrap items-center justify-between gap-3 rounded-[26px] bg-white/95 backdrop-blur-xl border border-blue-200 px-5 py-3.5 shadow-lg">
+  <div className="flex items-center gap-3 min-w-0">
+    <button
+      type="button"
+      onClick={() => setEditingBlog(null)}
+      className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-3.5 py-2 text-xs font-bold cursor-pointer shrink-0"
+    >
+      <ArrowLeft className="w-3.5 h-3.5" />
+      <span>All Blogs</span>
+    </button>
+    <div className="min-w-0">
+      <div className="text-sm font-extrabold text-[#0B2240] truncate">
+        {editingBlog.title}
+      </div>
+      <div className="text-xs text-slate-500 font-mono truncate">
+        /blogs/{editingBlog.slug} · {countBlogWords(editingBlog)} words
+      </div>
+    </div>
+  </div>
 
-          <div className="flex items-center gap-2.5">
-            <span
-              className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
-                liveAudit.score >= 88
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : liveAudit.score >= 70
-                  ? 'bg-amber-50 text-amber-700 border border-amber-200'
-                  : 'bg-rose-50 text-rose-700 border border-rose-200'
-              }`}
-            >
-              SEO Score: {liveAudit.score}/100 ({liveAudit.passedCount}/16)
-            </span>
-            <Link
-              to={`/blogs/${editingBlog.slug}`}
-              target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white hover:bg-blue-50 px-4 py-2 text-xs font-bold text-[#0B2240]"
-            >
-              <span>View Post</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#1D63ED]" />
-            </Link>
-            <button
-              type="submit"
-              className="rv-pill-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white px-5 py-2.5 text-xs font-extrabold shadow-md cursor-pointer"
-            >
-              <Save className="w-3.5 h-3.5" />
-              <span>Save Blog</span>
-            </button>
-          </div>
-        </div>
+  <div className="flex items-center gap-2.5">
+    <span
+      className={`rounded-full px-3.5 py-1.5 text-xs font-extrabold ${
+        liveAudit.score >= 88
+          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+          : liveAudit.score >= 70
+            ? 'bg-amber-50 text-amber-700 border border-amber-200'
+            : 'bg-rose-50 text-rose-700 border border-rose-200'
+        }`}
+      >
+        SEO Score: {liveAudit.score}/100 ({liveAudit.passedCount}/16)
+      </span>
+      <Link
+        to={`/blogs/${editingBlog.slug}`}
+        target="_blank"
+        className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white hover:bg-blue-50 px-4 py-2 text-xs font-bold text-[#0B2240]"
+      >
+        <span>View Post</span>
+        <ExternalLink className="w-3.5 h-3.5 text-[#1D63ED]" />
+      </button>
+      <button
+        type="submit"
+        className="rv-pill-btn inline-flex items-center gap-1.5 bg-gradient-to-r from-[#1D63ED] to-[#0EA5E9] text-white px-5 py-2.5 text-xs font-extrabold shadow-md cursor-pointer"
+      >
+        <Save className="w-3.5 h-3.5" />
+        <span>Save Blog</span>
+      </button>
+    </div>
+  </div>
 
-        {/* Two-Column Split: Left = Full Content, E-E-A-T & SEO Fields; Right = Sticky 16-Check SEO Audit */}
-        <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
-          {/* LEFT 7 COLUMNS: Blog Editor, Takeaways, FAQs, E-E-A-T Author Box, Comprehensive SEO */}
-          <div className="xl:col-span-7 space-y-6">
-            {/* 1. Core Article Content */}
-            <div className="rounded-[28px] bg-white border border-blue-100 p-6 sm:p-8 shadow-xs space-y-5">
-              <h3 className="text-lg font-extrabold text-[#0B2240] pb-3 border-b border-blue-100">
-                Blog Headline, Slug & Editorial Body
-              </h3>
+  {/* Two-Column Split: Left = Full Content, E-E-A-T & SEO Fields; Right = Sticky 16-Check SEO Audit */}
+  <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
+    {/* LEFT 7 COLUMNS: Blog Editor, Takeaways, FAQs, E-E-A-T Author Box, Comprehensive SEO */}
+    <div className="xl:col-span-7 space-y-6">
+      {/* 1. Core Article Content */}
+      <div className="rounded-[28px] bg-white border border-blue-100 p-6 sm:p-8 shadow-xs space-y-5">
+        <h3 className="text-lg font-extrabold text-[#0B2240] pb-3 border-b border-blue-100">
+          Blog Headline, Slug & Editorial Body
+        </h3>
 
               <div>
                 <label className="block text-xs font-bold text-[#0B2240] mb-1.5">
