@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   Bold,
   Italic,
@@ -18,7 +18,6 @@ import {
   Undo2,
   Redo2,
   Eraser,
-  Code2,
 } from 'lucide-react';
 import { sanitizeHtml } from '../../lib/sanitizeHtml';
 
@@ -64,8 +63,8 @@ const ToolButton: React.FC<ToolButtonProps> = ({ onMouseDown, label, active, chi
 );
 
 /**
- * contentEditable rich text editor with a formatting toolbar and an HTML
- * source mode. Output is sanitized before it is stored or rendered.
+ * The single contentEditable WYSIWYG editor with a formatting toolbar.
+ * Output is sanitized before it is stored or rendered.
  */
 export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   value,
@@ -75,20 +74,18 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
   minHeightClass = 'min-h-40',
 }) => {
   const surfaceRef = useRef<HTMLDivElement>(null);
-  const [sourceMode, setSourceMode] = useState(false);
-  const [sourceText, setSourceText] = useState('');
 
   // Sync value into the surface only when the editor is not focused, so
   // external updates (imports, resets) land without breaking the caret.
   useEffect(() => {
     const el = surfaceRef.current;
-    if (!el || sourceMode) return;
+    if (!el) return;
     if (document.activeElement === el) return;
     const clean = sanitizeHtml(value || '');
     if (el.innerHTML !== clean) {
       el.innerHTML = clean;
     }
-  }, [value, sourceMode]);
+  }, [value]);
 
   const exec = (command: string, cmdValue?: string) => {
     surfaceRef.current?.focus();
@@ -114,47 +111,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       exec('insertHTML', `<a href="${sanitizeHtml(normalized)}">${sanitizeHtml(normalized)}</a>`);
     }
   };
-
-  const toggleSourceMode = () => {
-    if (!sourceMode) {
-      setSourceText(sanitizeHtml(surfaceRef.current?.innerHTML || ''));
-      setSourceMode(true);
-    } else {
-      const cleaned = sanitizeHtml(sourceText);
-      setSourceMode(false);
-      onChange(cleaned);
-      if (surfaceRef.current) {
-        surfaceRef.current.innerHTML = cleaned;
-      }
-    }
-  };
-
-  if (sourceMode) {
-    return (
-      <div className="space-y-2">
-        <div className="flex items-center justify-between rounded-t-xl border border-blue-100 bg-[#0B2240] px-3 py-1.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-300">
-            <Code2 className="h-3.5 w-3.5" /> HTML source (sanitized on save)
-          </span>
-          <button
-            type="button"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={toggleSourceMode}
-            className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white hover:bg-white/20 cursor-pointer"
-          >
-            Back to visual editor
-          </button>
-        </div>
-        <textarea
-          value={sourceText}
-          onChange={(e) => setSourceText(e.target.value)}
-          spellCheck={false}
-          className="w-full rounded-b-xl border border-blue-100 bg-[#0B2240] p-3 font-mono text-xs leading-relaxed text-emerald-300 focus:outline-none"
-          style={{ minHeight: '12rem' }}
-        />
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-2">
@@ -252,14 +208,6 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
           <Eraser className="h-3.5 w-3.5" />
         </ToolButton>
 
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={toggleSourceMode}
-          className="ml-auto inline-flex items-center gap-1 rounded-lg border border-blue-100 bg-white px-2 py-1 text-[10px] font-bold text-slate-500 hover:text-[#1D63ED] cursor-pointer"
-        >
-          <Code2 className="h-3 w-3" /> HTML
-        </button>
       </div>
 
       <div

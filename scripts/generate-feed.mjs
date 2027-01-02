@@ -41,7 +41,7 @@ const urlEntries = [
   { loc: '/contact', changefreq: 'monthly', priority: '0.8', lastmod: TODAY },
   { loc: '/hire-us', changefreq: 'monthly', priority: '0.8', lastmod: TODAY },
   ...(INITIAL_CMS_STATE.services || []).map((s) => ({
-    loc: `/services/${s.slug}`,
+    loc: `/service/${s.slug}`,
     changefreq: 'monthly',
     priority: '0.8',
     lastmod: TODAY,
@@ -49,7 +49,7 @@ const urlEntries = [
   ...(INITIAL_CMS_STATE.pages || [])
     .filter((p) => !p.isSystemPage && p.slug && p.slug !== '/')
     .map((p) => ({
-      loc: p.slug,
+      loc: p.slug.startsWith('/') ? p.slug : `/${p.slug}`,
       changefreq: 'monthly',
       priority: '0.6',
       lastmod: p.updatedAt || TODAY,

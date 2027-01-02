@@ -36,7 +36,7 @@ export interface ServiceItem {
   deliverables: string[];
   outcomeMetric: string;
   iconName: string;
-  // Service detail page (/services/:slug)
+  // Service detail page (/service/:slug)
   priceFrom: string;
   heroImage: string;
   overview: string;

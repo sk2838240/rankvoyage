@@ -1,28 +1,29 @@
-export function sanitizeHtml(input: string): string {
-  if (!input) return '';
-  if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
-    return input;
-  }
+const BLOCKED_TAGS = new Set([
+  'SCRIPT',
+  'STYLE',
+  'IFRAME',
+  'OBJECT',
+  'EMBED',
+  'FORM',
+  'INPUT',
+  'BUTTON',
+  'META',
+  'LINK',
+  'BASE',
+]);
 
-  const doc = new DOMParser().parseFromString(input, 'text/html');
-  const blockedTags = new Set([
-    'SCRIPT',
-    'STYLE',
-    'IFRAME',
-    'OBJECT',
-    'EMBED',
-    'FORM',
-    'INPUT',
-    'BUTTON',
-    'META',
-    'LINK',
-    'BASE',
-  ]);
+/**
+ * Inline styles are allowed (the editor's color tooling emits them), but a
+ * style value must never carry external-resource or script-ish CSS:
+ * url(...) beacons, expression(), -moz-binding, or behavior:.
+ */
+const UNSAFE_STYLE_RE = /url\s*\(|expression\s*\(|-moz-binding|behavior\s*:/i;
 
+function sanitizeDocument(doc: Document): void {
   const walk = (node: Element) => {
     const children = Array.from(node.children);
     for (const child of children) {
-      if (blockedTags.has(child.tagName)) {
+      if (BLOCKED_TAGS.has(child.tagName)) {
         child.remove();
         continue;
       }
@@ -39,6 +40,8 @@ export function sanitizeHtml(input: string): string {
           child.removeAttribute(attr.name);
         } else if (name === 'href' && val.startsWith('data:text/html')) {
           child.removeAttribute(attr.name);
+        } else if (name === 'style' && UNSAFE_STYLE_RE.test(attr.value)) {
+          child.removeAttribute(attr.name);
         }
       }
       walk(child);
@@ -46,6 +49,45 @@ export function sanitizeHtml(input: string): string {
   };
 
   walk(doc.body);
+}
+
+export function sanitizeHtml(input: string): string {
+  if (!input) return '';
+  if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
+    return input;
+  }
+
+  const doc = new DOMParser().parseFromString(input, 'text/html');
+  sanitizeDocument(doc);
+  return doc.body.innerHTML;
+}
+
+/** Slugify rule shared with the blog table-of-contents and MarkdownRenderer. */
+function slugifyHeading(label: string): string {
+  return label
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/**
+ * Sanitize HTML and give every h2/h3 a slugified id (matching the blog
+ * post-page table of contents) so in-page anchor links resolve. Headings
+ * that already carry an id keep it.
+ */
+export function sanitizeHtmlWithHeadingAnchors(input: string): string {
+  if (!input) return '';
+  if (typeof window === 'undefined' || typeof DOMParser === 'undefined') {
+    return sanitizeHtml(input);
+  }
+
+  const doc = new DOMParser().parseFromString(input, 'text/html');
+  sanitizeDocument(doc);
+  doc.body.querySelectorAll('h2, h3').forEach((heading) => {
+    if (heading.id) return;
+    const id = slugifyHeading((heading.textContent || '').trim());
+    if (id) heading.id = id;
+  });
   return doc.body.innerHTML;
 }
 

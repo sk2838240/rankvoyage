@@ -3,6 +3,7 @@ import { Plus, Trash2 } from 'lucide-react';
 import { PageSection, SectionType } from '../../../types/cms';
 import { SortableList } from '../../../components/ui/SortableList';
 import { ImageUploadField } from '../../../components/admin/ImageUploadField';
+import { RichTextEditor } from '../../../components/admin/RichTextEditor';
 
 interface PageSectionEditorProps {
   sections: PageSection[];
@@ -238,13 +239,12 @@ export const PageSectionEditor: React.FC<PageSectionEditorProps> = ({ sections, 
 
             {/* Type-specific fields */}
             {section.type === 'text' && (
-              <textarea
-                rows={3}
+              <RichTextEditor
                 value={section.body}
-                onChange={(e) => updateSection(section.id, { body: e.target.value })}
+                onChange={(html) => updateSection(section.id, { body: html })}
                 placeholder="Section body text…"
-                aria-label="Text section body"
-                className={inputClass + ' text-xs'}
+                compact
+                minHeightClass="min-h-28"
               />
             )}
 
@@ -292,7 +292,7 @@ export const PageSectionEditor: React.FC<PageSectionEditorProps> = ({ sections, 
                         className={smallInputClass}
                       >
                         <option value="">Icon (default)</option>
-                        {['Compass', 'Sparkles', 'ShieldCheck', 'TrendingUp', 'Layers', 'Globe'].map((n) => (
+                        {['Compass', 'Sparkles', 'ShieldCheck', 'TrendingUp', 'Layers', 'Globe', 'Mail', 'MessageCircle', 'Monitor', 'Video', 'ShoppingBag'].map((n) => (
                           <option key={n} value={n}>
                             {n}
                           </option>

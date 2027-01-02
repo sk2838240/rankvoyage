@@ -74,6 +74,7 @@ export const AdminRedirectsPanel: React.FC<AdminRedirectsPanelProps> = ({ onNoti
                 outputDirectory: 'dist',
                 redirects: [
                   ...edgeRules,
+                  { source: '/services/:slug', destination: '/service/:slug', permanent: true },
                   { source: '/((?!api/.*|_next/.*|assets/.*|images/.*|favicon.svg|robots.txt|sitemap.xml|feed.xml).*)', destination: '/$1', permanent: false },
                 ],
                 rewrites: [{ source: '/(.*)', destination: '/index.html' }],

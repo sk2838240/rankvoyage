@@ -22,6 +22,7 @@ import {
   countBlogWords,
 } from '../../lib/seoAudit';
 import { GOOGLE_STATUS_HISTORY_URL } from '../../data/googleRankingHistory';
+import { markdownToHtml } from '../../lib/markdownToHtml';
 import { SortableList } from '../../components/ui/SortableList';
 import { TwoStepDeleteButton } from '../../components/ui/TwoStepDeleteButton';
 import { SEOFieldsEditor } from './components/SEOFieldsEditor';
@@ -40,9 +41,17 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
   onNotify,
 }) => {
   const { cms, updateBlog, addBlog, deleteBlog, reorderBlogs } = useCMS();
+  // The CMS editor is WYSIWYG-only now: legacy markdown posts are converted
+  // to sanitized HTML the moment they are opened for editing.
+  const toEditableBlog = (blog: BlogPost): BlogPost =>
+    blog.contentFormat === 'markdown'
+      ? { ...blog, content: markdownToHtml(blog.content), contentFormat: 'richtext' }
+      : blog;
+
   const [editingBlog, setEditingBlog] = useState<BlogPost | null>(() => {
     if (initialEditId) {
-      return cms.blogs.find((b) => b.id === initialEditId) || null;
+      const found = cms.blogs.find((b) => b.id === initialEditId);
+      return found ? toEditableBlog(found) : null;
     }
     return null;
   });
@@ -59,7 +68,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
     setPrevEditKey(editKey);
     if (initialEditId) {
       const found = cms.blogs.find((b) => b.id === initialEditId);
-      if (found) setEditingBlog(found);
+      if (found) setEditingBlog(toEditableBlog(found));
     } else if (!createTrigger) {
       setEditingBlog(null);
     }
@@ -152,12 +161,19 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
       },
       featured: false,
       status: 'draft',
-      contentFormat: 'markdown',
+      contentFormat: 'richtext',
       citations: [],
     };
 
-    addBlog(newPost);
-    setEditingBlog(newPost);
+    // New drafts start as WYSIWYG HTML (the template copy is authored in
+    // markdown shorthand, so convert it once here).
+    const editable: BlogPost = {
+      ...newPost,
+      content: markdownToHtml(newPost.content),
+    };
+
+    addBlog(editable);
+    setEditingBlog(editable);
     onNotify('Created new blog draft! Check "Fix These First" in the 16-Check SEO Audit panel.');
   };
 
@@ -484,14 +500,14 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                 </div>
               </div>
 
-              {/* Markdown Content Body + Quick Insert Helpers */}
+              {/* Rich Text Content Body + Quick Insert Helpers */}
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <label
                     htmlFor="field-blog-content"
                     className="text-xs font-bold text-[#0B2240]"
                   >
-                    Article Body (Supports ## H2, ### H3, **bold**, - lists, [links](/services))
+                    Article Body (rich text — use the toolbar for headings, lists, bold, and links)
                   </label>
                   <div className="flex items-center gap-1.5">
                     <button
@@ -499,11 +515,11 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                       onClick={() =>
                         setEditingBlog({
                           ...editingBlog,
-                          content: `${editingBlog.content}\n\n## ${
+                          content: `${editingBlog.content}<h2>${
                             editingBlog.seo.focusKeyphrase
                               ? `Why ${editingBlog.seo.focusKeyphrase} Matters in 2027`
                               : 'New Strategic Section'
-                          }\n\nAdd practitioner insights here.`,
+                          }</h2><p>Add practitioner insights here.</p>`,
                         })
                       }
                       className="rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-2.5 py-1 text-[11px] font-bold cursor-pointer"
@@ -515,7 +531,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                       onClick={() =>
                         setEditingBlog({
                           ...editingBlog,
-                          content: `${editingBlog.content} Explore our [Technical SEO Services](/services) or [Hire Rank Voyage](/hire-us).`,
+                          content: `${editingBlog.content}<p> Explore our <a href="/services">Technical SEO Services</a> or <a href="/hire-us">Hire Rank Voyage</a>.</p>`,
                         })
                       }
                       className="rounded-full bg-blue-50 hover:bg-blue-100 text-[#1D63ED] px-2.5 py-1 text-[11px] font-bold cursor-pointer"
@@ -527,7 +543,7 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                       onClick={() =>
                         setEditingBlog({
                           ...editingBlog,
-                          content: `${editingBlog.content} Verified via [Google Search Status Dashboard](${GOOGLE_STATUS_HISTORY_URL}).`,
+                          content: `${editingBlog.content}<p> Verified via <a href="${GOOGLE_STATUS_HISTORY_URL}">Google Search Status Dashboard</a>.</p>`,
                         })
                       }
                       className="rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 px-2.5 py-1 text-[11px] font-bold cursor-pointer"
@@ -536,49 +552,12 @@ export const AdminBlogsManager: React.FC<AdminBlogsManagerProps> = ({
                     </button>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
-                  <span className="text-xs font-bold text-[#0B2240]">Editor format</span>
-                  <div className="inline-flex rounded-full bg-blue-50/60 border border-blue-100 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setEditingBlog({ ...editingBlog, contentFormat: 'markdown' })}
-                      className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
-                        editingBlog.contentFormat === 'markdown'
-                          ? 'bg-[#1D63ED] text-white shadow-sm'
-                          : 'text-slate-500 hover:text-[#1D63ED]'
-                      }`}
-                    >
-                      Markdown
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEditingBlog({ ...editingBlog, contentFormat: 'richtext' })}
-                      className={`rounded-full px-3.5 py-1.5 text-[11px] font-bold transition cursor-pointer ${
-                        editingBlog.contentFormat === 'richtext'
-                          ? 'bg-[#1D63ED] text-white shadow-sm'
-                          : 'text-slate-500 hover:text-[#1D63ED]'
-                      }`}
-                    >
-                      Rich text
-                    </button>
-                  </div>
-                </div>
-                {editingBlog.contentFormat === 'richtext' ? (
-                  <RichTextEditor
-                    value={editingBlog.content}
-                    onChange={(html) => setEditingBlog({ ...editingBlog, content: html })}
-                    placeholder="Write your briefing…"
-                    minHeightClass="min-h-72"
-                  />
-                ) : (
-                  <textarea
-                    id="field-blog-content"
-                    rows={16}
-                    value={editingBlog.content}
-                    onChange={(e) => setEditingBlog({ ...editingBlog, content: e.target.value })}
-                    className="w-full rounded-3xl bg-blue-50/30 border border-blue-100 p-4 text-sm font-mono leading-relaxed text-[#0B2240] focus:outline-none focus:border-[#1D63ED] focus:bg-white"
-                  />
-                )}
+                <RichTextEditor
+                  value={editingBlog.content}
+                  onChange={(html) => setEditingBlog({ ...editingBlog, content: html })}
+                  placeholder="Write your briefing…"
+                  minHeightClass="min-h-72"
+                />
               </div>
             </div>
 

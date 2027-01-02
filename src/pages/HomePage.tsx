@@ -13,7 +13,7 @@ import { motion } from 'framer-motion';
 import { useCMS } from '../context/cmsContextObject';
 import { SEOHead } from '../components/SEOHead';
 import { DemoImageFrame } from '../components/ui/DemoImageFrame';
-import { CurvedDivider } from '../components/ui/CurvedDivider';
+import { WaveDivider } from '../components/ui/WaveDivider';
 import { SectionsRenderer } from '../components/ui/SectionRenderer';
 import { GOOGLE_RANKING_HISTORY, GOOGLE_STATUS_HISTORY_URL } from '../data/googleRankingHistory';
 
@@ -206,7 +206,7 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <CurvedDivider fill="#FFFFFF" />
+      <WaveDivider />
 
       {/* 4. Home FAQs (page-level, always rendered from page FAQs) */}
       {page.faqs.length > 0 && (

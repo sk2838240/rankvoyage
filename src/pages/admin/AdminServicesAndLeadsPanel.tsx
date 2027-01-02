@@ -6,7 +6,19 @@ import { SortableList } from '../../components/ui/SortableList';
 import { TwoStepDeleteButton } from '../../components/ui/TwoStepDeleteButton';
 import { ImageUploadField } from '../../components/admin/ImageUploadField';
 
-const ICON_NAMES = ['Compass', 'Sparkles', 'ShieldCheck', 'TrendingUp', 'Layers', 'Globe'] as const;
+const ICON_NAMES = [
+  'Compass',
+  'Sparkles',
+  'ShieldCheck',
+  'TrendingUp',
+  'Layers',
+  'Globe',
+  'Mail',
+  'MessageCircle',
+  'Monitor',
+  'Video',
+  'ShoppingBag',
+] as const;
 
 const slugify = (value: string) =>
   value
@@ -81,7 +93,7 @@ export const AdminServicesManager: React.FC<{ onNotify: (m: string) => void }> =
                 Services Cards (Drag to Reorder)
               </h2>
               <p className="text-xs text-slate-500">
-                Powers Home, Services, and each /services/:slug detail page. Expand a card to edit
+                Powers Home, Services, and each /service/:slug detail page. Expand a card to edit
                 its detail-page content.
               </p>
             </div>
@@ -187,7 +199,7 @@ export const AdminServicesManager: React.FC<{ onNotify: (m: string) => void }> =
                 <summary className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                   <span className="text-xs font-extrabold text-[#0B2240] inline-flex items-center gap-2">
                     <Tag className="w-3.5 h-3.5 text-[#1D63ED]" />
-                    Detail page content (/services/{srv.slug})
+                    Detail page content (/service/{srv.slug})
                   </span>
                   <ChevronDown className="w-4 h-4 text-slate-400 transition-transform group-open:rotate-180" />
                 </summary>

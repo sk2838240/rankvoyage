@@ -1,6 +1,12 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest';
-import { hasRichMarkup, safeHtmlProps, sanitizeHtml, stripHtml } from './sanitizeHtml';
+import {
+  hasRichMarkup,
+  safeHtmlProps,
+  sanitizeHtml,
+  sanitizeHtmlWithHeadingAnchors,
+  stripHtml,
+} from './sanitizeHtml';
 
 describe('sanitizeHtml', () => {
   it('removes dangerous tags entirely', () => {
@@ -42,6 +48,42 @@ describe('sanitizeHtml', () => {
     expect(clean).toContain('href="https://rankvoyage.com"');
     expect(clean).toContain('<li>item</li>');
     expect(clean).toContain('<blockquote>quote</blockquote>');
+  });
+
+  it('keeps safe inline styles but strips url()/expression() style values', () => {
+    const clean = sanitizeHtml(
+      '<p style="color: #1D63ED;">colored</p>' +
+        '<p style="background-image: url(https://evil.example/beacon);">tracked</p>' +
+        '<p style="width: expression(alert(1));">expr</p>'
+    );
+    expect(clean).toContain('style="color: #1D63ED;"');
+    expect(clean).not.toContain('url(');
+    expect(clean).not.toContain('expression(');
+  });
+});
+
+describe('sanitizeHtmlWithHeadingAnchors', () => {
+  it('adds slugified ids to h2/h3 so TOC anchors resolve', () => {
+    const clean = sanitizeHtmlWithHeadingAnchors(
+      '<h2>Why Technical SEO Matters</h2><h3>Core Updates 2027</h3><p>body</p>'
+    );
+    expect(clean).toContain('<h2 id="why-technical-seo-matters">');
+    expect(clean).toContain('<h3 id="core-updates-2027">');
+  });
+
+  it('preserves existing heading ids', () => {
+    const clean = sanitizeHtmlWithHeadingAnchors('<h2 id="custom">Headline</h2>');
+    expect(clean).toContain('<h2 id="custom">');
+    expect(clean).not.toContain('headline');
+  });
+
+  it('still strips dangerous content', () => {
+    const clean = sanitizeHtmlWithHeadingAnchors(
+      '<h2 onclick="alert(1)">Head</h2><script>bad()</script>'
+    );
+    expect(clean).not.toContain('onclick');
+    expect(clean).not.toContain('script');
+    expect(clean).toContain('id="head"');
   });
 });
 

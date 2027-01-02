@@ -15,11 +15,13 @@ import { useCMS } from '../../context/cmsContextObject';
 import { PageSection } from '../../types/cms';
 import { livePosts } from '../../lib/posts';
 import { submitViaFormSubmit } from '../../lib/formSubmit';
+import { hasRichMarkup, safeHtmlProps } from '../../lib/sanitizeHtml';
 import { HoneypotField } from '../widgets/HoneypotField';
 import { DemoImageFrame } from './DemoImageFrame';
 import { CountUp } from './Motion';
 import { RV_EASE } from './motionEase';
 import { ICON_MAP } from './serviceIcons';
+import { WaveDivider } from './WaveDivider';
 
 const SectionHeading: React.FC<{
   eyebrow?: string;
@@ -228,7 +230,18 @@ export const SectionRenderer: React.FC<{ section: PageSection }> = ({ section })
               </span>
             )}
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0B2240]">{section.heading}</h2>
-            <p className="text-slate-600 text-base leading-relaxed whitespace-pre-line">{section.body}</p>
+            {hasRichMarkup(section.body) ? (
+              <div
+                className="rich-content text-slate-600 text-base text-left"
+                {...safeHtmlProps(section.body)}
+              />
+            ) : (
+              // Legacy/imported plain-text bodies keep their line breaks: HTML
+              // rendering would collapse \n into spaces.
+              <p className="text-slate-600 text-base leading-relaxed whitespace-pre-line text-left">
+                {section.body}
+              </p>
+            )}
           </div>
         </section>
       );
@@ -409,7 +422,7 @@ export const SectionRenderer: React.FC<{ section: PageSection }> = ({ section })
                         {srv.outcomeMetric}
                       </span>
                       <Link
-                        to={`/services/${srv.slug}`}
+                        to={`/service/${srv.slug}`}
                         className="text-xs font-bold text-[#1D63ED] hover:underline shrink-0"
                       >
                         Explore →
@@ -655,8 +668,11 @@ export const SectionRenderer: React.FC<{ section: PageSection }> = ({ section })
 
 export const SectionsRenderer: React.FC<{ sections: PageSection[] }> = ({ sections }) => (
   <>
-    {sections.map((section) => (
-      <SectionRenderer key={section.id} section={section} />
+    {sections.map((section, index) => (
+      <React.Fragment key={section.id}>
+        {index > 0 && <WaveDivider />}
+        <SectionRenderer section={section} />
+      </React.Fragment>
     ))}
   </>
 );

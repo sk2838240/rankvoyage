@@ -12,7 +12,6 @@ import {
 import { useCMS } from '../../context/cmsContextObject';
 import { evaluateBlogSEO } from '../../lib/seoAudit';
 import { livePosts } from '../../lib/posts';
-import { stripHtml } from '../../lib/sanitizeHtml';
 
 type CheckStatus = 'good' | 'warn' | 'bad';
 
@@ -67,7 +66,7 @@ export const AdminSiteHealth: React.FC = () => {
     // 2. Internal links
     {
       const validRoutes = new Set<string>(['/', '/blogs', '/services', '/contact', '/hire-us']);
-      cms.services.forEach((s) => validRoutes.add(`/services/${s.slug}`));
+      cms.services.forEach((s) => validRoutes.add(`/service/${s.slug}`));
       livePosts(cms.blogs).forEach((b) => validRoutes.add(`/blogs/${b.slug}`));
       cms.pages.forEach((p) => validRoutes.add(p.slug));
 
@@ -88,8 +87,13 @@ export const AdminSiteHealth: React.FC = () => {
         col.links.forEach((l) => checkPath(`Footer · ${col.heading}`, l.path))
       );
       livePosts(cms.blogs).forEach((b) => {
-        const content = b.contentFormat === 'richtext' ? stripHtml(b.content) : b.content;
-        const links = content.match(/\]\((\/[^)]+)\)|href=["'](\/[^"']+)["']/g) || [];
+        // Match links in the raw content: stripHtml() removes the href
+        // attributes it needs to find, so richtext posts must be scanned
+        // before stripping (markdown posts use ](path) links).
+        const links =
+          b.contentFormat === 'richtext'
+            ? b.content.match(/href=["'](\/[^"']+)["']/g) || []
+            : b.content.match(/\]\((\/[^)]+)\)/g) || [];
         links.forEach((m) => {
           const path = m.match(/\((\/[^)]+)\)/)?.[1] || m.match(/["'](\/[^"']+)["']/)?.[1];
           if (path) checkPath(`Blog · ${b.slug}`, path);

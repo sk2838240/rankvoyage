@@ -28,7 +28,7 @@ import {
   countBlogWords,
 } from '../lib/seoAudit';
 import { isPostLive, livePosts } from '../lib/posts';
-import { safeHtmlProps, stripHtml } from '../lib/sanitizeHtml';
+import { sanitizeHtmlWithHeadingAnchors, stripHtml } from '../lib/sanitizeHtml';
 
 export const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -68,6 +68,17 @@ export const BlogPostPage: React.FC = () => {
 
   const shareUrl = typeof window !== 'undefined' ? window.location.href : '';
   const shareTitle = blog?.title || 'Rank Voyage';
+
+  // Rich-text bodies get slugified heading ids so the "In This Briefing"
+  // table of contents anchors actually resolve (markdown posts get their
+  // ids from MarkdownRenderer instead).
+  const richContentHtml = useMemo(
+    () =>
+      blog && blog.contentFormat === 'richtext'
+        ? sanitizeHtmlWithHeadingAnchors(blog.content)
+        : '',
+    [blog]
+  );
 
   const copyLink = async () => {
     try {
@@ -252,7 +263,10 @@ export const BlogPostPage: React.FC = () => {
             {/* Body Copy (markdown or sanitized rich text) */}
             <div className="rv-card p-6 sm:p-10">
               {blog.contentFormat === 'richtext' ? (
-                <div className="rich-content" {...safeHtmlProps(blog.content)} />
+                <div
+                  className="rich-content"
+                  dangerouslySetInnerHTML={{ __html: richContentHtml }}
+                />
               ) : (
                 <MarkdownRenderer content={blog.content} />
               )}

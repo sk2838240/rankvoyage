@@ -3,10 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Compass,
   Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Layers,
-  Globe,
   CheckCircle2,
   ArrowRight,
   ChevronDown,
@@ -14,17 +10,9 @@ import {
 import { useCMS } from '../context/cmsContextObject';
 import { SEOHead } from '../components/SEOHead';
 import { DemoImageFrame } from '../components/ui/DemoImageFrame';
-import { CurvedDivider } from '../components/ui/CurvedDivider';
+import { WaveDivider } from '../components/ui/WaveDivider';
 import { SectionsRenderer } from '../components/ui/SectionRenderer';
-
-const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
-  Compass,
-  Sparkles,
-  ShieldCheck,
-  TrendingUp,
-  Layers,
-  Globe,
-};
+import { ICON_MAP } from '../components/ui/serviceIcons';
 
 export const ServicesPage: React.FC = () => {
   const { cms } = useCMS();
@@ -83,7 +71,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <CurvedDivider fill="#FFFFFF" />
+      <WaveDivider />
 
       {/* Full Services Breakdown */}
       <section className="bg-white py-16 sm:py-24">
@@ -144,7 +132,7 @@ export const ServicesPage: React.FC = () => {
                     </span>
                     <div className="flex flex-wrap items-center gap-4">
                       <Link
-                        to={`/services/${srv.slug}`}
+                        to={`/service/${srv.slug}`}
                         className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0B2240] hover:underline"
                       >
                         <span>Explore This Service</span>
@@ -166,7 +154,7 @@ export const ServicesPage: React.FC = () => {
         </div>
       </section>
 
-      <CurvedDivider fill="#F6FAFF" />
+      <WaveDivider flip />
 
       {/* CMS-composed methodology sections (process steps / text blocks) */}
       <SectionsRenderer sections={page.sections} />

@@ -65,8 +65,8 @@ type AdminTab =
   | 'settings';
 
 /**
- * Passcode-gated admin shell (online Rank Voyage design): the first visit
- * creates a browser-local passcode; later visits unlock with it.
+ * Credential-gated admin shell (online Rank Voyage design): sign in with the
+ * hardcoded admin credentials (src/lib/adminAuth.ts) to unlock the editor.
  */
 export const AdminLayout: React.FC = () => {
   const [unlocked, setUnlocked] = useState<boolean>(() => isAdminUnlocked());
@@ -212,7 +212,7 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
       { label: 'Site Health', tab: 'dashboard' },
       { label: 'Site-Wide SEO Defaults', tab: 'site-seo' },
       { label: 'Media Guide & Image Index', tab: 'media' },
-      { label: 'Settings, Export & Passcode', tab: 'settings' },
+      { label: 'Settings, Export & Credentials', tab: 'settings' },
     ].forEach((entry) => {
       if (entry.label.toLowerCase().includes(q)) {
         results.push({ label: entry.label, type: 'Panel', params: { tab: entry.tab } });
@@ -235,7 +235,7 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
     'site-seo': 'Site-Wide SEO Defaults',
     media: 'Media Guide & Image Index',
     leads: 'FormSubmit Leads & Chatbot Inbox',
-    settings: 'Settings, Export & Passcode',
+    settings: 'Settings, Export & Credentials',
   };
 
   // Ctrl/Cmd+K focuses the quick search, matching the old admin's global search habit.
@@ -443,7 +443,7 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
           <button
             type="button"
             onClick={onLock}
-            title="Lock the admin editor (requires your passcode again)"
+            title="Lock the admin editor (requires signing in again)"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#0B2240] hover:bg-[#132F55] text-white px-3.5 py-1.5 text-xs font-bold transition cursor-pointer"
           >
             <Lock className="w-3.5 h-3.5" />
@@ -999,7 +999,7 @@ const AdminWorkspace: React.FC<{ onLock: () => void }> = ({ onLock }) => {
               <button
                 type="button"
                 onClick={() => navigateAdmin({ tab: 'settings' })}
-                title="Settings, Export & Passcode"
+                title="Settings, Export & Credentials"
                 className={`w-full flex items-center ${
                   collapsed ? 'justify-center px-2' : 'justify-between px-3.5'
                 } py-2.5 rounded-2xl text-xs sm:text-[13px] font-bold transition-all cursor-pointer ${

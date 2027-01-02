@@ -354,17 +354,18 @@ export const FloatingContactAndChat: React.FC = () => {
         <Sparkles className="w-3.5 h-3.5 text-sky-200 hidden sm:inline" />
       </button>
 
-      {/* Call / WhatsApp / Email stack */}
+      {/* Call / WhatsApp / Email stack — fixed circles with perfectly centered
+          icons; hover labels float outside so they never shift the icon. */}
       <div className="flex flex-col items-end gap-2.5">
         <a
           href={`tel:${contact.phoneHref}`}
           aria-label="Call Rank Voyage"
-          className="group flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-blue-100 p-3 text-[#1D63ED] shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-[#1D63ED] hover:text-white hover:border-[#1D63ED] hover:-translate-y-0.5 transition-all"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-white/95 backdrop-blur-md border border-blue-100 text-[#1D63ED] shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-[#1D63ED] hover:text-white hover:border-[#1D63ED] hover:-translate-y-0.5 transition-all"
         >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-semibold opacity-0 group-hover:max-w-[180px] group-hover:opacity-100 group-hover:pl-2 transition-all duration-300">
+          <span className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2240] opacity-0 shadow-md border border-blue-100 group-hover:opacity-100 transition-opacity duration-300">
             Call {contact.phoneDisplay}
           </span>
-          <Phone className="w-5 h-5 shrink-0" />
+          <Phone className="w-5 h-5" />
         </a>
 
         <a
@@ -372,12 +373,12 @@ export const FloatingContactAndChat: React.FC = () => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className="group flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-emerald-100 p-3 text-emerald-600 shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:-translate-y-0.5 transition-all"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-white/95 backdrop-blur-md border border-emerald-100 text-emerald-600 shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-emerald-500 hover:text-white hover:border-emerald-500 hover:-translate-y-0.5 transition-all"
         >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-semibold opacity-0 group-hover:max-w-[150px] group-hover:opacity-100 group-hover:pl-2 transition-all duration-300">
+          <span className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2240] opacity-0 shadow-md border border-emerald-100 group-hover:opacity-100 transition-opacity duration-300">
             WhatsApp Us
           </span>
-          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
             <path d="M12.031 2c-5.516 0-9.998 4.486-9.998 10.001 0 1.766.461 3.489 1.337 5.01L2 22l5.122-1.341a9.956 9.956 0 0 0 4.909 1.298h.004c5.515 0 9.997-4.486 9.997-10.001 0-2.672-1.04-5.184-2.928-7.073A9.936 9.936 0 0 0 12.031 2Zm5.822 14.129c-.246.693-1.432 1.326-1.988 1.411-.51.077-1.155.109-1.867-.117-.431-.137-.984-.32-1.693-.626-2.979-1.286-4.925-4.287-5.074-4.486-.148-.199-1.212-1.613-1.212-3.077 0-1.464.767-2.184 1.04-2.482.273-.298.595-.372.793-.372.198 0 .397.002.57.01.183.009.428-.07.67.511.248.596.843 2.06.917 2.209.075.149.124.323.025.521-.099.199-.149.323-.298.497-.148.174-.313.388-.446.521-.149.149-.304.31-.131.608.174.298.771 1.272 1.655 2.06 1.137 1.014 2.096 1.328 2.394 1.477.297.149.471.124.645-.074.173-.199.744-.869.942-1.167.198-.298.397-.248.669-.149.273.099 1.735.819 2.033.968.297.149.495.223.57.347.074.125.074.72-.171 1.412Z" />
           </svg>
         </a>
@@ -385,12 +386,12 @@ export const FloatingContactAndChat: React.FC = () => {
         <a
           href={`mailto:${contact.publicEmail}`}
           aria-label="Email Rank Voyage"
-          className="group flex items-center gap-2 rounded-full bg-white/95 backdrop-blur-md border border-sky-100 p-3 text-sky-600 shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-sky-500 hover:text-white hover:border-sky-500 hover:-translate-y-0.5 transition-all"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-white/95 backdrop-blur-md border border-sky-100 text-sky-600 shadow-[0_10px_28px_-6px_rgba(11,34,64,0.16)] hover:bg-sky-500 hover:text-white hover:border-sky-500 hover:-translate-y-0.5 transition-all"
         >
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-xs font-semibold opacity-0 group-hover:max-w-[200px] group-hover:opacity-100 group-hover:pl-2 transition-all duration-300">
+          <span className="pointer-events-none absolute right-full mr-2.5 whitespace-nowrap rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#0B2240] opacity-0 shadow-md border border-sky-100 group-hover:opacity-100 transition-opacity duration-300">
             {contact.publicEmail}
           </span>
-          <Mail className="w-5 h-5 shrink-0" />
+          <Mail className="w-5 h-5" />
         </a>
       </div>
     </div>

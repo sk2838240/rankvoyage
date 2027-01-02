@@ -1401,6 +1401,196 @@ Ready to upgrade your domain's schema graph, editorial E-E-A-T, and technical fo
         { id: 'loc-faq-2', question: 'Do you create separate pages for every city?', answer: 'Only where we can write genuinely localized content. Thin doorway pages hurt more than help — we prioritize depth in markets that matter over mass-produced templates.' },
       ],
     },
+    {
+      id: 'srv-email',
+      title: 'Email Marketing & Lifecycle',
+      badge: 'Lifecycle & Retention',
+      shortDesc:
+        'Revenue-ready email programs — lifecycle flows, campaigns, and automation that turn one-time subscribers into repeat customers.',
+      deliverables: [
+        'Lifecycle flow architecture (welcome, abandon, win-back)',
+        'Campaign calendar with designed, on-brand templates',
+        'List hygiene & deliverability monitoring',
+        'A/B testing on subject lines, send times, and offers',
+        'ESP & CRM integration (Klaviyo, HubSpot, Mailchimp)',
+      ],
+      outcomeMetric: '32% of Revenue From Email Within 2 Quarters',
+      iconName: 'Mail',
+      slug: 'email-marketing',
+      priceFrom: '$1,800 – $4,500 / mo',
+      heroImage: '/images/svc-content.jpg',
+      overview:
+        'Email is still the highest-ROI channel most agencies neglect: you own the list, the data, and the margin. We build lifecycle programs that map to real customer journeys — welcome series that convert, abandonment flows that recover revenue, and win-back sequences that reactivate lapsed buyers — instead of blasting the same newsletter to everyone.\n\nEvery program ships with deliverability hygiene (authentication, list cleaning, engagement-based sending) and a testing cadence, so each quarter performs better than the last. We integrate with your ESP and CRM and report on revenue per recipient, not open rates.',
+      included: [
+        { id: 'em-inc-1', title: 'Lifecycle Flow Architecture', text: 'Welcome, browse/cart abandonment, post-purchase, and win-back flows mapped to your customer journey.' },
+        { id: 'em-inc-2', title: 'Campaign Calendar & Templates', text: 'A monthly campaign plan with designed, responsive templates that match your brand system.' },
+        { id: 'em-inc-3', title: 'Deliverability & List Hygiene', text: 'SPF/DKIM/DMARC checks, engagement-based sending, and suppression of dead addresses.' },
+        { id: 'em-inc-4', title: 'Segmentation & Personalization', text: 'RFM segments, behavioral triggers, and dynamic content blocks that make each send relevant.' },
+        { id: 'em-inc-5', title: 'Testing & Reporting', text: 'Subject-line and send-time tests plus revenue-per-recipient dashboards — not vanity open rates.' },
+      ],
+      process: [
+        { id: 'em-pro-1', label: 'Stage 01', title: 'List & Journey Audit', text: 'We review list health, past performance, and your customer journey to find the revenue gaps.' },
+        { id: 'em-pro-2', label: 'Stage 02', title: 'Flow & Calendar Build', text: 'Lifecycle flows, templates, and the first quarter of campaigns are designed and built in your ESP.' },
+        { id: 'em-pro-3', label: 'Stage 03', title: 'Launch & Verify', text: 'Deliverability checks, trigger testing, and a controlled launch with monitoring on every flow.' },
+        { id: 'em-pro-4', label: 'Stage 04', title: 'Optimize & Scale', text: 'Monthly testing cycles and segment expansion grow revenue per recipient quarter over quarter.' },
+      ],
+      faqs: [
+        { id: 'em-faq-1', question: 'Which email platforms do you work with?', answer: 'Klaviyo, HubSpot, Mailchimp, Brevo, and most major ESPs. If you do not have one yet, we recommend and set up the right platform for your stack and budget.' },
+        { id: 'em-faq-2', question: 'How fast does email revenue show up?', answer: 'Lifecycle flows (especially abandonment) typically recover measurable revenue within the first 30–60 days. List growth and campaign cadence compound from there.' },
+      ],
+    },
+    {
+      id: 'srv-social',
+      title: 'Social Media Marketing',
+      badge: 'Organic & Paid Social',
+      shortDesc:
+        'Platform-native social programs for LinkedIn, Instagram, and TikTok that build demand and pipeline — not just vanity metrics.',
+      deliverables: [
+        'Channel strategy with content pillars per platform',
+        'Editorial calendar of native posts, reels, and carousels',
+        'Community management & engagement SOPs',
+        'Paid amplification of proven organic winners',
+        'Monthly analytics tied to site traffic & pipeline',
+      ],
+      outcomeMetric: '2.7× Qualified Social Engagement Rate',
+      iconName: 'MessageCircle',
+      slug: 'social-media-marketing',
+      priceFrom: '$2,000 – $5,000 / mo',
+      heroImage: '/images/blogs-hub.jpg',
+      overview:
+        'Social fails when it is treated as a broadcast channel. We run social as demand creation: platform-native content built around your customers\u2019 real questions, consistent publishing cadence, and community engagement that turns followers into site visitors — and visitors into pipeline.\n\nEvery program pairs organic content with small, disciplined paid amplification behind proven winners, so budget follows evidence instead of guesses. Reporting connects social to real business outcomes: site sessions, assisted conversions, and qualified engagement — not impressions.',
+      included: [
+        { id: 'so-inc-1', title: 'Channel & Pillar Strategy', text: 'Platform selection, content pillars, and formatting rules tailored to each network\u2019s algorithm.' },
+        { id: 'so-inc-2', title: 'Native Content Production', text: 'Posts, carousels, short-form video scripts, and visuals produced in your brand voice.' },
+        { id: 'so-inc-3', title: 'Community Management', text: 'Prompt, on-brand engagement SOPs for comments and DMs that build trust and surface sales signals.' },
+        { id: 'so-inc-4', title: 'Paid Amplification', text: 'Boosting only proven organic winners, with audience targeting and creative iteration.' },
+        { id: 'so-inc-5', title: 'Pipeline Attribution', text: 'Monthly reporting that ties social activity to site traffic, conversions, and qualified engagement.' },
+      ],
+      process: [
+        { id: 'so-pro-1', label: 'Stage 01', title: 'Audit & Positioning', text: 'We audit your current presence and competitors, then define pillars and cadence per platform.' },
+        { id: 'so-pro-2', label: 'Stage 02', title: 'Content Engine Setup', text: 'Editorial calendar, template library, and production workflow go live with your brand approvals.' },
+        { id: 'so-pro-3', label: 'Stage 03', title: 'Publish & Engage', text: 'Consistent native publishing with active community management from week one.' },
+        { id: 'so-pro-4', label: 'Stage 04', title: 'Amplify & Report', text: 'Winning organic content gets paid amplification; monthly reports tie it all to pipeline.' },
+      ],
+      faqs: [
+        { id: 'so-faq-1', question: 'Which platforms do you recommend first?', answer: 'It depends on where your buyers are: LinkedIn for B2B, Instagram/TikTok for consumer, YouTube for education-heavy products. We start where the audience already is and expand deliberately.' },
+        { id: 'so-faq-2', question: 'Do you handle posting and comments, or just strategy?', answer: 'Both. Programs include production, scheduling, and community management — strategy decks without execution do not grow pipelines.' },
+      ],
+    },
+    {
+      id: 'srv-webdesign',
+      title: 'Web Design & Development',
+      badge: 'Conversion-Focused Builds',
+      shortDesc:
+        'Fast, accessible, SEO-ready websites and landing pages engineered to convert — from marketing sites to headless builds.',
+      deliverables: [
+        'UX wireframes & conversion-first design system',
+        'Responsive build (React/Next.js, Webflow, or Shopify)',
+        'Core Web Vitals budget & performance optimization',
+        'On-page SEO, schema, and analytics implementation',
+        'CMS training, documentation, and handover',
+      ],
+      outcomeMetric: '95+ Average Lighthouse Performance',
+      iconName: 'Monitor',
+      slug: 'web-design-development',
+      priceFrom: '$4,000 – $12,000 per project',
+      heroImage: '/images/svc-technical.jpg',
+      overview:
+        'A website is the conversion engine everything else points at — and most are slowed down by bloated templates, disconnected analytics, and design decisions made without data. We design and build marketing sites and landing pages with a performance budget from the first wireframe: clean semantics, accessible components, and Core Web Vitals that pass on real devices, not just lab runs.\n\nEvery build ships with on-page SEO and structured data already implemented, analytics wired to business events, and a CMS your team can actually use. We handle redirects and equity preservation for redesigns, so launch day does not cost you rankings.',
+      included: [
+        { id: 'wd-inc-1', title: 'Conversion-First UX & Wireframes', text: 'Page flows, wireframes, and a design system grounded in your funnel data and brand.' },
+        { id: 'wd-inc-2', title: 'Performance-Budget Development', text: 'Fast, responsive builds with Lighthouse budgets enforced before handover.' },
+        { id: 'wd-inc-3', title: 'SEO & Schema Implementation', text: 'Semantic HTML, meta/canonical strategy, JSON-LD, and sitemap-ready architecture built in.' },
+        { id: 'wd-inc-4', title: 'Analytics & Event Tracking', text: 'GA4, conversion events, and dashboards connected to real business outcomes.' },
+        { id: 'wd-inc-5', title: 'CMS, Training & Handover', text: 'Editable CMS setup, documentation, and team training so updates never need a developer.' },
+      ],
+      process: [
+        { id: 'wd-pro-1', label: 'Stage 01', title: 'Discover & Wireframe', text: 'Funnel audit, competitor teardown, and wireframes that map every page to a conversion goal.' },
+        { id: 'wd-pro-2', label: 'Stage 02', title: 'Design System', text: 'Visual design in Figma with components, states, and responsive rules documented.' },
+        { id: 'wd-pro-3', label: 'Stage 03', title: 'Build & Optimize', text: 'Development against the performance budget, with SEO, schema, and analytics implemented as we go.' },
+        { id: 'wd-pro-4', label: 'Stage 04', title: 'QA, Launch & Handover', text: 'Cross-device QA, redirect mapping, launch monitoring, and team training.' },
+      ],
+      faqs: [
+        { id: 'wd-faq-1', question: 'Can you rebuild our existing site without losing rankings?', answer: 'Yes — redesigns get a full URL-mapping and redirect governance plan, plus post-launch monitoring, so accumulated search equity carries over.' },
+        { id: 'wd-faq-2', question: 'Which platforms do you build on?', answer: 'React/Next.js for custom performance-critical sites, Webflow for marketing teams, and Shopify for commerce. We recommend based on your team and roadmap, not preference.' },
+      ],
+    },
+    {
+      id: 'srv-video',
+      title: 'Video Marketing & YouTube SEO',
+      badge: 'Video & YouTube SEO',
+      shortDesc:
+        'YouTube and short-form video programs that rank, educate, and convert — with chapters, schema, and repurposing built in.',
+      deliverables: [
+        'Video strategy & content roadmap by funnel stage',
+        'YouTube SEO: titles, chapters, descriptions, and VideoObject schema',
+        'Short-form repurposing for Shorts, Reels, and TikTok',
+        'Embedding, video sitemaps, and thumbnail optimization',
+        'Retention analytics & iteration on every upload',
+      ],
+      outcomeMetric: '4.2× Video-Assisted Organic Growth',
+      iconName: 'Video',
+      slug: 'video-marketing',
+      priceFrom: '$2,500 – $6,000 / mo',
+      heroImage: '/images/blog-ai.jpg',
+      overview:
+        'Video is where product education and search intent meet — and YouTube is the second largest search engine most brands still treat as an afterthought. We plan video around real search questions and buying stages, then optimize every upload the way SEO articles get optimized: keyword-informed titles, chaptered descriptions, thumbnails tested for CTR, and VideoObject schema so surfaces understand the content.\n\nLong-form anchors get repurposed into Shorts, Reels, and embedded players across your site, multiplying one production effort into a full-funnel presence. Retention analytics tell us what to make next, so the channel compounds instead of guessing.',
+      included: [
+        { id: 'vi-inc-1', title: 'Video Strategy & Roadmap', text: 'A quarter of video topics mapped to search intent and funnel stage, prioritized by opportunity.' },
+        { id: 'vi-inc-2', title: 'YouTube SEO Optimization', text: 'Titles, descriptions, chapters, tags, and VideoObject schema optimized for search and suggested feeds.' },
+        { id: 'vi-inc-3', title: 'Short-Form Repurposing', text: 'Each long-form video cut into Shorts/Reels/TikTok clips to feed discovery channels.' },
+        { id: 'vi-inc-4', title: 'On-Site Video Embedding', text: 'Strategic embedding, video sitemaps, and lazy-load patterns that keep Core Web Vitals intact.' },
+        { id: 'vi-inc-5', title: 'Thumbnail & CTR Testing', text: 'Thumbnail concepts and title variants tested to lift click-through, the metric YouTube rewards most.' },
+      ],
+      process: [
+        { id: 'vi-pro-1', label: 'Stage 01', title: 'Intent & Gap Research', text: 'We map the questions your audience searches for and the video gaps your competitors leave open.' },
+        { id: 'vi-pro-2', label: 'Stage 02', title: 'Production Pipeline', text: 'Scripts, shoot guidance, and editing workflow established with your team or our producers.' },
+        { id: 'vi-pro-3', label: 'Stage 03', title: 'Optimize & Publish', text: 'Every upload shipped with full YouTube SEO, chapters, schema, and repurposed short-form cuts.' },
+        { id: 'vi-pro-4', label: 'Stage 04', title: 'Measure & Iterate', text: 'Retention, CTR, and assisted-conversion analysis steers the next quarter\u2019s content roadmap.' },
+      ],
+      faqs: [
+        { id: 'vi-faq-1', question: 'Do we need to appear on camera?', answer: 'Not necessarily. Many programs run on screen recordings, voiceover with motion graphics, or animated explainers. We design formats that fit your comfort and budget.' },
+        { id: 'vi-faq-2', question: 'How does video connect to SEO results?', answer: 'YouTube rankings feed Google search results, embedded video increases time-on-page, and video-branded queries build search demand — all measured alongside your organic pipeline.' },
+      ],
+    },
+    {
+      id: 'srv-marketplace',
+      title: 'Marketplace & Amazon SEO',
+      badge: 'Marketplace Growth',
+      shortDesc:
+        'Amazon and marketplace listing optimization that wins search inside the marketplace — and feeds your brand\u2019s own SERP presence.',
+      deliverables: [
+        'Keyword & competitor listing audits per ASIN',
+        'Listing optimization: titles, bullets, backend terms, A+ content',
+        'Review & rating compliance workflows',
+        'Sponsored Products & Brands management',
+        'Marketplace-to-brand-site traffic strategy',
+      ],
+      outcomeMetric: '+118% Marketplace Listing Conversion',
+      iconName: 'ShoppingBag',
+      slug: 'marketplace-amazon-seo',
+      priceFrom: '$1,500 – $4,000 / mo',
+      heroImage: '/images/svc-paid.jpg',
+      overview:
+        'Marketplace search is its own ecosystem: Amazon\u2019s A9/A10 algorithm weighs sales velocity, reviews, conversion, and relevance differently than Google — and the same principles apply to Walmart Marketplace, Target Plus, and your own product SERP. We optimize listings the way good SEO works: keyword-informed titles and bullets, conversion-focused imagery and A+ content, and backend terms that capture queries your visible copy cannot.\n\nBeyond the listing, we manage sponsored campaigns against ACOS targets, keep review workflows compliant with platform policy, and build the bridge between marketplace and brand site so marketplace demand lifts your owned search presence instead of staying trapped in the marketplace.',
+      included: [
+        { id: 'mk-inc-1', title: 'ASIN-Level Keyword Audits', text: 'Search-term reports, competitor benchmarking, and relevance scoring for every priority ASIN.' },
+        { id: 'mk-inc-2', title: 'Listing Copy & A+ Optimization', text: 'Titles, bullets, backend search terms, and A+/EBC content rewritten for rank and conversion.' },
+        { id: 'mk-inc-3', title: 'Review & Rating Programs', text: 'Policy-compliant review generation (Vine, automate, request-a-review flows) and response playbooks.' },
+        { id: 'mk-inc-4', title: 'Sponsored Products Management', text: 'Campaign structure, bid management, and negative-keyword hygiene tuned to ACOS/TACOS targets.' },
+        { id: 'mk-inc-5', title: 'Brand Bridge Strategy', text: 'Packaging, insert, and site strategy that converts marketplace buyers into owned-channel customers.' },
+      ],
+      process: [
+        { id: 'mk-pro-1', label: 'Stage 01', title: 'Listing & Market Audit', text: 'ASIN-level keyword, competitor, and conversion audits across your priority marketplaces.' },
+        { id: 'mk-pro-2', label: 'Stage 02', title: 'Optimization Sprint', text: 'Rewritten listings, A+ content, and backend terms ship per ASIN with before/after baselines.' },
+        { id: 'mk-pro-3', label: 'Stage 03', title: 'Ads & Reviews Launch', text: 'Sponsored campaigns go live against ACOS targets alongside compliant review workflows.' },
+        { id: 'mk-pro-4', label: 'Stage 04', title: 'Track & Expand', text: 'Rank, conversion, and TACOS tracking steers expansion into new ASINs or marketplaces.' },
+      ],
+      faqs: [
+        { id: 'mk-faq-1', question: 'Do you only work with Amazon?', answer: 'No — we optimize for Amazon, Walmart, Target Plus, and other marketplaces where your category buys, plus the brand-site search presence those channels influence.' },
+        { id: 'mk-faq-2', question: 'Can you help if our reviews are weak?', answer: 'Yes — review velocity is a ranking factor. We build policy-compliant programs (Vine, automated request-a-review, insert strategy) to recover rating momentum safely.' },
+      ],
+    },
   ],
 
   pricingTiers: [
@@ -1574,8 +1764,7 @@ Ready to upgrade your domain's schema graph, editorial E-E-A-T, and technical fo
     footerTagline:
       'Charting calm, ethical, and compounding digital growth for ambitious brands—engineered for 2027 search and human delight.',
     footerCopyright: '© 2026 Rank Voyage Digital Marketing Agency. All rights reserved.',
-    footerNotes:
-      'Placeholder Notice: Phone, WhatsApp, office address, and FormSubmit recipient email are configured with safe placeholders—update them anytime in Admin → Nav & Footer.',
+    footerNotes: '',
     footerColumns: [
       {
         id: 'fcol-company',

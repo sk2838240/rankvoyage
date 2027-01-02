@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, useLocation, useNavigate, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation, useNavigate, useParams, Navigate, Link } from 'react-router-dom';
 import { AlertOctagon, ArrowLeft } from 'lucide-react';
 import { MotionConfig } from 'framer-motion';
 import { Analytics } from '@vercel/analytics/react';
@@ -117,6 +117,12 @@ const PublicSiteShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   );
 };
 
+/** Old plural service permalinks permanently redirect to /service/:slug. */
+const LegacyServiceRedirect: React.FC = () => {
+  const { slug } = useParams<{ slug: string }>();
+  return <Navigate to={`/service/${slug || ''}`} replace />;
+};
+
 export function App() {
   return (
     <ErrorBoundary>
@@ -163,13 +169,15 @@ export function App() {
                   }
                 />
                 <Route
-                  path="/services/:slug"
+                  path="/service/:slug"
                   element={
                     <PublicSiteShell>
                       <ServiceDetailPage />
                     </PublicSiteShell>
                   }
                 />
+                {/* Legacy plural permalink → canonical singular /service/:slug */}
+                <Route path="/services/:slug" element={<LegacyServiceRedirect />} />
                 <Route
                   path="/contact"
                   element={

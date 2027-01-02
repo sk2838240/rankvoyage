@@ -6,6 +6,11 @@
       "permanent": true
     },
     {
+      "source": "/services/:slug",
+      "destination": "/service/:slug",
+      "permanent": true
+    },
+    {
       "source": "/google-updates-2026",
       "destination": "/blogs/november-december-2026-google-core-updates-personalization",
       "permanent": true

@@ -14,7 +14,7 @@ import {
   FileJson,
 } from 'lucide-react';
 import { useCMS } from '../../context/cmsContextObject';
-import { changePasscode } from '../../lib/adminAuth';
+import { ADMIN_USERNAME } from '../../lib/adminAuth';
 
 interface AdminSettingsPanelProps {
   onLock: () => void;
@@ -23,7 +23,7 @@ interface AdminSettingsPanelProps {
 
 /**
  * Settings: delivery recipient, site URL, export/import published.json,
- * auto-snapshot history, storage meter, passcode change, and lock admin.
+ * auto-snapshot history, storage meter, admin credentials note, and lock admin.
  */
 export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({ onLock, onNotify }) => {
   const {
@@ -40,9 +40,6 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({ onLock, 
 
   const fileRef = useRef<HTMLInputElement>(null);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
-  const [currentCode, setCurrentCode] = useState('');
-  const [newCode, setNewCode] = useState('');
-  const [passcodeMsg, setPasscodeMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const contact = cms.navFooter.contact;
 
@@ -66,18 +63,6 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({ onLock, 
       onNotify('Content imported. Review and export published.json when ready to publish.');
     } else {
       onNotify(`Import failed: ${result.error}`);
-    }
-  };
-
-  const handleChangePasscode = (e: React.FormEvent) => {
-    e.preventDefault();
-    setPasscodeMsg(null);
-    if (changePasscode(currentCode, newCode)) {
-      setPasscodeMsg({ ok: true, text: 'Passcode updated.' });
-      setCurrentCode('');
-      setNewCode('');
-    } else {
-      setPasscodeMsg({ ok: false, text: 'Current passcode wrong, or new passcode shorter than 6 characters.' });
     }
   };
 
@@ -251,44 +236,23 @@ export const AdminSettingsPanel: React.FC<AdminSettingsPanelProps> = ({ onLock, 
         )}
       </div>
 
-      {/* Passcode + lock */}
+      {/* Credentials + lock */}
       <div className="rv-admin-card p-6 sm:p-7 space-y-5">
         <h2 className="text-lg font-extrabold text-[#0B2240] inline-flex items-center gap-2">
           <KeyRound className="w-5 h-5 text-[#1D63ED]" />
-          Passcode & Lock
+          Credentials & Lock
         </h2>
-        <form onSubmit={handleChangePasscode} className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input
-            type="password"
-            value={currentCode}
-            onChange={(e) => setCurrentCode(e.target.value)}
-            placeholder="Current passcode"
-            aria-label="Current passcode"
-            className="rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED]/30"
-          />
-          <input
-            type="password"
-            value={newCode}
-            onChange={(e) => setNewCode(e.target.value)}
-            placeholder="New passcode (6+ chars)"
-            aria-label="New passcode"
-            className="rounded-xl border border-blue-200 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D63ED]/30"
-          />
-          <button
-            type="submit"
-            className="rv-pill-btn bg-white border border-blue-200 text-[#0B2240] px-5 py-2.5 text-xs font-bold cursor-pointer"
-          >
-            Change passcode
-          </button>
-        </form>
-        {passcodeMsg && (
-          <p
-            role="status"
-            className={`text-xs font-semibold ${passcodeMsg.ok ? 'text-emerald-700' : 'text-rose-600'}`}
-          >
-            {passcodeMsg.text}
+        <div className="rv-admin-inset p-4 space-y-1.5">
+          <p className="text-sm font-bold text-[#0B2240]">
+            Admin username: <code className="font-mono text-[#1D63ED]">{ADMIN_USERNAME}</code>
           </p>
-        )}
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Credentials are hardcoded (shared across every browser) in{' '}
+            <code className="font-mono">src/lib/adminAuth.ts</code>. Edit the constants
+            there and redeploy to change them. This is a screen lock for browser-local
+            edits — not server-side security.
+          </p>
+        </div>
         <div className="flex flex-wrap gap-3 pt-1">
           <button
             type="button"

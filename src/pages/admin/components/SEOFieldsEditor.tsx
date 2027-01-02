@@ -251,7 +251,7 @@ export const SEOFieldsEditor: React.FC<SEOFieldsEditorProps> = ({
         </div>
 
         <div className="space-y-2.5">
-          <div className="text-xs font-bold text-[#0B2240]">Robots & Schema Configuration</div>
+          <div className="block text-xs font-bold text-[#0B2240] mb-1.5">Robots & Schema Configuration</div>
           <div className="flex flex-wrap items-center gap-4">
             <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
               <input
@@ -298,42 +298,42 @@ export const SEOFieldsEditor: React.FC<SEOFieldsEditorProps> = ({
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#0B2240] mb-1">OG Social Title</label>
+            <label className="block text-xs font-bold text-[#0B2240] mb-1.5">OG Social Title</label>
             <input
               type="text"
               value={seo.ogTitle}
               onChange={(e) => update('ogTitle', e.target.value)}
-              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2 text-sm text-[#0B2240]"
+              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-[#0B2240] mb-1">OG Image Path / URL</label>
+            <label className="block text-xs font-bold text-[#0B2240] mb-1.5">OG Image Path / URL</label>
             <input
               type="text"
               value={seo.ogImage}
               onChange={(e) => update('ogImage', e.target.value)}
-              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2 text-sm font-mono text-[#0B2240]"
+              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm font-mono text-[#0B2240]"
             />
           </div>
         </div>
         <div>
-          <label className="block text-xs font-bold text-[#0B2240] mb-1">OG Social Description</label>
+          <label className="block text-xs font-bold text-[#0B2240] mb-1.5">OG Social Description</label>
           <input
             type="text"
             value={seo.ogDescription}
             onChange={(e) => update('ogDescription', e.target.value)}
-            className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2 text-sm text-[#0B2240]"
+            className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-bold text-[#0B2240] mb-1">Twitter Card</label>
+            <label className="block text-xs font-bold text-[#0B2240] mb-1.5">Twitter Card</label>
             <select
               value={seo.twitterCard}
               onChange={(e) =>
                 update('twitterCard', e.target.value as PageSEO['twitterCard'])
               }
-              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2 text-sm text-[#0B2240]"
+              className="w-full rounded-2xl bg-blue-50/40 border border-blue-100 px-4 py-2.5 text-sm text-[#0B2240]"
             >
               <option value="summary_large_image">summary_large_image</option>
               <option value="summary">summary</option>

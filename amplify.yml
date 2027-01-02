@@ -1,0 +1,17 @@
+# AWS Amplify Hosting build spec for the Rank Voyage Vite SPA.
+# `npm run build` runs the `prebuild` feed generation (sitemap.xml + feed.xml)
+# automatically, then tsc + vite build into dist/.
+version: 1
+frontend:
+  phases:
+    build:
+      commands:
+        - npm ci
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

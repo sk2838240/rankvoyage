@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useCMS } from '../../context/cmsContextObject';
 
 export const Navbar: React.FC = () => {
-  const { cms, showImageSpecs, setShowImageSpecs } = useCMS();
+  const { cms } = useCMS();
   const { brandName, brandSubtext, navbarLinks } = cms.navFooter;
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -102,21 +102,8 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          {/* Right Utility: Image Spec Toggle + Admin CMS Shortcut + Mobile Burger */}
+          {/* Right Utility: Mobile Burger */}
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowImageSpecs(!showImageSpecs)}
-              title="Toggle Demo Image Recreation Size Badges"
-              className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium border transition cursor-pointer ${
-                showImageSpecs
-                  ? 'bg-sky-50 border-sky-200 text-sky-700'
-                  : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-700'
-              }`}
-            >
-              <span>Img Specs: {showImageSpecs ? 'On' : 'Off'}</span>
-            </button>
-
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
@@ -175,15 +162,6 @@ export const Navbar: React.FC = () => {
                     </Link>
                   );
                 })}
-                <div className="pt-2 mt-1 border-t border-blue-100 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={() => setShowImageSpecs(!showImageSpecs)}
-                    className="text-xs font-medium text-slate-600 px-3 py-1.5 rounded-full bg-slate-100"
-                  >
-                    Demo Image Specs: {showImageSpecs ? 'Visible' : 'Hidden'}
-                  </button>
-                </div>
               </div>
             </motion.div>
           )}

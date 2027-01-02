@@ -12,12 +12,12 @@ import {
 import { useCMS } from '../context/cmsContextObject';
 import { SEOHead } from '../components/SEOHead';
 import { DemoImageFrame } from '../components/ui/DemoImageFrame';
-import { CurvedDivider } from '../components/ui/CurvedDivider';
+import { WaveDivider } from '../components/ui/WaveDivider';
 import { ICON_MAP } from '../components/ui/serviceIcons';
 import { NotFoundPage } from './NotFoundPage';
 
 /**
- * Dedicated service detail page at /services/:slug. Content is CMS-managed
+ * Dedicated service detail page at /service/:slug. Content is CMS-managed
  * per service (overview, included deliverables, process, FAQs, pricing note).
  */
 export const ServiceDetailPage: React.FC = () => {
@@ -124,7 +124,7 @@ export const ServiceDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <CurvedDivider fill="#FFFFFF" />
+      <WaveDivider />
 
       {/* How we work */}
       <section className="bg-white py-16 sm:py-20">
@@ -149,7 +149,7 @@ export const ServiceDetailPage: React.FC = () => {
         </div>
       </section>
 
-      <CurvedDivider fill="#F6FAFF" />
+      <WaveDivider flip />
 
       {/* What's included */}
       {service.included.length > 0 && (
@@ -335,7 +335,7 @@ export const ServiceDetailPage: React.FC = () => {
               return (
                 <Link
                   key={rel.id}
-                  to={`/services/${rel.slug}`}
+                  to={`/service/${rel.slug}`}
                   className="rv-card rv-card-hover p-7 space-y-3 group"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#1D63ED]">
